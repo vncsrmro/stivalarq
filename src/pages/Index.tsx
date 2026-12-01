@@ -52,26 +52,25 @@ function Film({ slot, paused, className = '', onReady, onProgress }: { slot: Med
   </div>;
 }
 
-function BrandLoader({ mediaReady, onReveal }: { mediaReady: boolean; onReveal: () => void }) {
+function BrandLoader({ mediaReady, onReveal, reduced }: { mediaReady: boolean; onReveal: () => void; reduced: boolean }) {
   const [minimum, setMinimum] = useState(false);
   const [fontsReady, setFontsReady] = useState(false);
   const [exit, setExit] = useState(false);
   const [gone, setGone] = useState(false);
   useEffect(() => {
     let active = true;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const min = window.setTimeout(() => setMinimum(true), reduced ? 0 : 1300);
     const limit = window.setTimeout(() => setExit(true), 5000);
     document.fonts.ready.then(() => { if (active) setFontsReady(true); });
     return () => { active = false; clearTimeout(min); clearTimeout(limit); };
-  }, []);
+  }, [reduced]);
   useEffect(() => { if (minimum && fontsReady && mediaReady) setExit(true); }, [minimum, fontsReady, mediaReady]);
   useEffect(() => {
     if (!exit) return;
     onReveal();
-    const timer = window.setTimeout(() => setGone(true), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100);
+    const timer = window.setTimeout(() => setGone(true), reduced ? 0 : 1100);
     return () => clearTimeout(timer);
-  }, [exit, onReveal]);
+  }, [exit, onReveal, reduced]);
   useEffect(() => {
     if (gone) return;
     const previous = document.body.style.overflow;
@@ -100,7 +99,9 @@ export default function Index() {
   const [activeProject, setActiveProject] = useState(0);
   const [service, setService] = useState<number | null>(0);
   const [systemReduced, setSystemReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [paused, setPaused] = useState(false);
+  const [motionOverride, setMotionOverride] = useState<boolean | null>(() => {
+    try { const value = sessionStorage.getItem('stival-motion'); return value === null ? null : value === 'reduced'; } catch { return null; }
+  });
   const [ready, setReady] = useState(false);
   const [heroReady, setHeroReady] = useState(false);
   const [conceptPhase, setConceptPhase] = useState(0);
@@ -110,7 +111,7 @@ export default function Index() {
   const [projectType, setProjectType] = useState('');
   const [typeError, setTypeError] = useState(false);
   const typeButton = useRef<HTMLButtonElement>(null);
-  const reduced = systemReduced || paused;
+  const reduced = motionOverride ?? systemReduced;
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -214,8 +215,8 @@ export default function Index() {
 
   const current = project === null ? null : projects[project];
 
-  return <div ref={root} className={`stival-site ${ready ? 'is-ready' : ''} ${reduced ? 'reduce-motion' : ''}`}>
-    <BrandLoader mediaReady={heroReady} onReveal={revealSite} />
+  return <div ref={root} className={`stival-site ${ready ? 'is-ready' : ''} ${reduced ? 'reduce-motion' : 'motion-enabled'}`}>
+    <BrandLoader mediaReady={heroReady} onReveal={revealSite} reduced={reduced} />
     <div className="site-content" {...(!ready ? { inert: '' } : {})}>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
@@ -247,7 +248,7 @@ export default function Index() {
         <div className="hero-foot">
           <a href="#visao" className="scroll-cue"><span className="scroll-line" /> ROLE PARA DESCOBRIR</a>
           <span className="image-caption">STIVAL · VISUALIZAÇÕES DE PROJETOS</span>
-          <button className="motion-toggle" onClick={() => { const next = !paused; setPaused(next); trackEvent('motion_toggle', { paused: next }); }} aria-pressed={paused} aria-label={paused ? 'Retomar animações' : 'Pausar animações'}>{paused ? <Play size={14} /> : <Pause size={14} />}</button>
+          <button className="motion-toggle" onClick={() => { const next = !reduced; setMotionOverride(next); try { sessionStorage.setItem('stival-motion', next ? 'reduced' : 'enabled'); } catch { /* Storage may be unavailable. */ } trackEvent('motion_toggle', { paused: next }); }} aria-pressed={reduced} aria-label={reduced ? 'Retomar animações' : 'Pausar animações'}>{reduced ? <Play size={14} /> : <Pause size={14} />}</button>
         </div>
       </section>
       <section className="manifesto section-pad" id="visao" aria-labelledby="manifesto-title">
