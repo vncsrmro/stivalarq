@@ -25,6 +25,28 @@ function Film({ slot, paused, className = '', onReady, onProgress }: { slot: Med
   const [near, setNear] = useState(slot === media.hero);
   const [visible, setVisible] = useState(slot === media.hero);
   const [playing, setPlaying] = useState(false);
+  const [isMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches);
+  const tryPlay = useCallback(() => {
+    const el = video.current;
+    if (!el) return;
+    if (paused || !visible || document.hidden) {
+      el.pause();
+      return;
+    }
+    el.muted = true;
+    el.defaultMuted = true;
+    const p = el.play();
+    if (p) {
+      p.then(() => {
+        setPlaying(true);
+        onReady?.();
+      }).catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setPlaying(false);
+        onReady?.();
+      });
+    }
+  }, [paused, visible, onReady]);
   useEffect(() => {
     if (!host.current) return;
     const preload = new IntersectionObserver(entries => { if (entries[0].isIntersecting) setNear(true); }, { rootMargin: '300px' });
@@ -33,21 +55,17 @@ function Film({ slot, paused, className = '', onReady, onProgress }: { slot: Med
     return () => { preload.disconnect(); observer.disconnect(); };
   }, []);
   useEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    const sync = () => {
-      if (paused || !visible || document.hidden) el.pause();
-      else el.play().catch(() => { setPlaying(false); onReady?.(); });
-    };
-    sync(); document.addEventListener('visibilitychange', sync);
-    return () => document.removeEventListener('visibilitychange', sync);
-  }, [paused, visible, near, onReady]);
+    tryPlay();
+    document.addEventListener('visibilitychange', tryPlay);
+    return () => document.removeEventListener('visibilitychange', tryPlay);
+  }, [tryPlay, near]);
+  const primarySrc = isMobile ? slot.mobile : slot.video;
+  const fallbackSrc = isMobile ? slot.mobileFallback : slot.fallback;
   return <div ref={host} className={`film ${className}`}>
     <img src={slot.poster} alt="" loading={slot === media.hero ? 'eager' : 'lazy'} onLoad={() => { if (paused) onReady?.(); }} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = `/media/${slot.image}-1600.webp`; onReady?.(); }} />
-    {near && slot.video && !failed && <video ref={video} className={playing ? 'is-playing' : ''} muted loop playsInline preload={paused ? 'none' : 'auto'} autoPlay={!paused && visible} poster={slot.poster} onLoadedData={onReady} onTimeUpdate={e => onProgress?.(e.currentTarget.currentTime)} onPlaying={() => { setPlaying(true); onReady?.(); }} onError={e => { if (e.target === e.currentTarget) { setFailed(true); onReady?.(); } }} aria-hidden="true">
-      <source src={slot.mobile} type="video/webm" media="(max-width: 700px)" />
-      <source src={slot.mobileFallback} type="video/mp4" media="(max-width: 700px)" />
-      <source src={slot.video} type="video/webm" /><source src={slot.fallback} type="video/mp4" />
+    {near && slot.video && !failed && <video ref={video} className={playing ? 'is-playing' : ''} muted loop playsInline preload={paused ? 'none' : 'auto'} autoPlay={!paused && visible} poster={slot.poster} onLoadedData={() => { onReady?.(); tryPlay(); }} onCanPlay={tryPlay} onTimeUpdate={e => { if (!playing && !e.currentTarget.paused) setPlaying(true); onProgress?.(e.currentTarget.currentTime); }} onPlaying={() => { setPlaying(true); onReady?.(); }} onError={e => { if (e.target === e.currentTarget) { setFailed(true); onReady?.(); } }} aria-hidden="true">
+      <source src={primarySrc} type="video/webm" />
+      <source src={fallbackSrc} type="video/mp4" />
     </video>}
   </div>;
 }
