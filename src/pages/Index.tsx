@@ -276,6 +276,7 @@ export default function Index() {
           <a href="#visao" onClick={() => trackEvent('nav_click', { target: 'visao', label: 'footer_visao' })}>Nosso olhar</a>
           <a href="#projetos" onClick={() => trackEvent('nav_click', { target: 'projetos', label: 'footer_projetos' })}>Projetos</a>
           <a href="#especialidade" onClick={() => trackEvent('nav_click', { target: 'especialidade', label: 'footer_especialidade' })}>Especialidade</a>
+          <a href="/arquitetura-para-clinicas/">Arquitetura para clínicas e consultórios</a>
           <a href="#sobre" onClick={() => trackEvent('nav_click', { target: 'sobre', label: 'footer_sobre' })}>Gustavo Stival</a>
         </nav>
         <div className="footer-column footer-connect">
