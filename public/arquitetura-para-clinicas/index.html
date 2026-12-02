@@ -436,7 +436,7 @@
             <div id="c-email-wrap">
               <label for="c-email">Seu e-mail</label>
               <input id="c-email" name="email" type="email" placeholder="voce@empresa.com.br" required maxlength="150" autocomplete="email">
-              <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
             </div>
 
             <label for="c-city">Cidade do imóvel</label>
@@ -572,7 +572,8 @@
               })
             })
               .then(function (res) { if (!res.ok) throw new Error('Falha'); return res.json(); })
-              .then(function () {
+              .then(function (json) {
+                if (json && (json.success === false || json.success === 'false')) throw new Error(json.message || 'Falha');
                 if (resultText) resultText.textContent = 'Mensagem enviada com sucesso para nossa equipe. Em breve responderemos no seu e-mail.';
                 link.hidden = true;
                 result.hidden = false;
