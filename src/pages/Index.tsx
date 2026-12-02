@@ -121,6 +121,9 @@ export default function Index() {
   const onHeroReady = useCallback(() => setHeroReady(true), []);
   const revealSite = useCallback(() => setReady(true), []);
   const [contactLink, setContactLink] = useState('');
+  const [contactChannel, setContactChannel] = useState<'email' | 'whatsapp'>('email');
+  const [contactStatus, setContactStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [contactFeedback, setContactFeedback] = useState('');
   const [projectType, setProjectType] = useState('');
   const [typeError, setTypeError] = useState(false);
   const typeButton = useRef<HTMLButtonElement>(null);
@@ -175,13 +178,50 @@ export default function Index() {
     return () => { document.body.style.overflow = original; };
   }, [menuOpen]);
 
-  function composeContact(e: FormEvent<HTMLFormElement>) {
+  async function composeContact(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!projectType) { setTypeError(true); typeButton.current?.focus(); typeButton.current?.click(); return; }
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get('name')).trim();
+    const email = String(data.get('email') || '').trim();
+    const honey = String(data.get('_honey') || '').trim();
     const type = String(data.get('type') || projectType).trim();
     const messageText = String(data.get('message')).trim();
+
+    if (contactChannel === 'email') {
+      setContactStatus('sending');
+      setContactFeedback('');
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${contact.email}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            _replyto: email,
+            _subject: `Novo contato pelo site — ${type}`,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: honey,
+            projeto: type,
+            mensagem: messageText,
+            origem: 'Home (stivalarquitetura.com.br)',
+          }),
+        });
+        if (!res.ok) throw new Error('Falha no envio');
+        setContactStatus('sent');
+        setContactFeedback('Mensagem enviada com sucesso para nossa equipe. Em breve responderemos no seu e-mail.');
+        trackEvent('contact_email_sent', { project_type: type, message_length: messageText.length });
+        form.reset();
+        setProjectType('');
+      } catch {
+        setContactStatus('error');
+        setContactFeedback(`Não foi possível enviar automaticamente agora. Você pode escrever para ${contact.email}.`);
+      }
+      return;
+    }
+
     const message = `Olá, Gustavo! Sou ${name}.\nTenho interesse em ${type}.\n${messageText}`;
     setContactLink(`${contact.whatsapp}?text=${encodeURIComponent(message)}`);
 
@@ -249,7 +289,7 @@ export default function Index() {
       <section className="interlude" aria-labelledby="interlude-title"><Film slot={media.interlude} paused={videoPaused} onProgress={seconds => setConceptPhase(Math.min(3, Math.floor(seconds / 5)))} /><div className="interlude-shade" /><div className="interlude-copy" data-reveal><p className="eyebrow">TÉCNICA E SENSIBILIDADE, NO MESMO PROJETO.</p><h2 id="interlude-title">A escala é do projeto.<br />O olhar é humano.</h2><div className="interlude-action"><a className="circle-link" href="#especialidade" aria-label="Conheça a especialidade"><ArrowDown size={25} /></a><span>DA IDEIA AO ESPAÇO QUE CUIDA</span></div></div><div className="interlude-filmline" aria-hidden="true"><div className="interlude-phases">{['VISÃO', 'TRAÇO', 'MATÉRIA', 'ESPAÇO'].map((phase, index) => <span key={phase} className={conceptPhase === index ? 'is-current' : ''}><i />{String(index + 1).padStart(2, '0')} / {phase}</span>)}</div></div></section>
       <section className="expertise section-pad" id="especialidade" aria-labelledby="expertise-title"><div className="expertise-intro" data-reveal><p className="eyebrow">03 / ESPECIALIDADE</p><h2 id="expertise-title">Visão integrada.<br /><span>Decisões precisas.</span></h2><p>Do planejamento aos detalhes que fazem a diferença no cotidiano de um ambiente de saúde.</p></div><div className="expertise-layout"><div className="service-visual" data-reveal><Picture name={services[service ?? 0].image} alt={services[service ?? 0].alt} key={service ?? 0} /><span>IMAGEM CONCEITUAL · {services[service ?? 0].title.toUpperCase()}</span></div><div className="service-list">{services.map((item, i) => <div className={`service-row ${service === i ? 'is-open' : ''}`} key={item.title}><button aria-expanded={service === i} aria-controls={`service-${i}`} onClick={() => { const next = service === i ? null : i; if (next !== null) trackEvent('service_expanded', { service_index: i + 1, title: item.title }); setService(next); }}><span className="service-number">0{i + 1}</span><h3>{item.title}</h3>{service === i ? <Minus size={20} /> : <Plus size={20} />}</button><div id={`service-${i}`} className="service-detail" hidden={service !== i}><p>{item.detail}</p><span>{item.tags}</span></div></div>)}</div></div></section>
       <section className="about section-pad" id="sobre" aria-labelledby="about-title"><div className="about-photo" data-reveal><div className="about-photo-frame"><img src="/media/gustavo-atual-1200.webp" srcSet="/media/gustavo-atual-600.webp 600w, /media/gustavo-atual-1200.webp 1122w" sizes="(max-width: 600px) calc(100vw - 64px), 42vw" alt="Retrato atualizado de Gustavo Stival, arquiteto e urbanista" loading="lazy" width="1122" height="1402" /></div><div className="about-photo-footer"><span>GUSTAVO STIVAL<br />ARQUITETO E URBANISTA</span><Symbol /></div></div><div className="about-copy" data-reveal><p className="eyebrow">04 / QUEM ESTÁ À FRENTE</p><h2 id="about-title">Um olhar atento.<br />Uma visão de<br /><em>conjunto.</em></h2><p>À frente do escritório, Gustavo Stival reúne sua trajetória em arquitetura e urbanismo à especialização em ambientes de saúde.</p><p>Da complexidade de um hospital à experiência de uma clínica, cada projeto parte da escuta e de uma compreensão cuidadosa de quem vai ocupar o espaço.</p><a className="text-link" href="#contato" onClick={() => trackEvent('cta_click', { location: 'about', label: 'Converse com o Gustavo' })}>Converse com o Gustavo <ArrowUpRight size={20} /></a></div></section>
-      <section className="contact-section section-pad" id="contato" aria-labelledby="contact-title"><div className="contact-top" data-reveal><p className="eyebrow">05 / VAMOS CONSTRUIR O PRÓXIMO PASSO</p><Symbol /></div><div className="contact-grid"><div data-reveal><h2 id="contact-title">Seu próximo<br />projeto começa<br />com uma <em>conversa.</em></h2><a className="contact-email" href={`mailto:${contact.email}`} onClick={() => trackEvent('contact_link_click', { channel: 'email', email: contact.email, location: 'contact_section' })}>{contact.email} <ArrowUpRight size={19} /></a><a className="contact-phone" href={contact.whatsapp} target="_blank" rel="noreferrer" onClick={() => trackEvent('contact_link_click', { channel: 'whatsapp_direct', phone: contact.phone, location: 'contact_section' })}>{contact.phone}</a></div><form className="contact-form" onSubmit={composeContact} onChange={() => setContactLink('')}><label htmlFor="contact-name">Como podemos chamar você?</label><input id="contact-name" name="name" placeholder="Seu nome" required maxLength={100} autoComplete="name" /><label htmlFor="contact-type">O que você está planejando?</label><ProjectTypePicker value={projectType} onChange={value => { setProjectType(value); setTypeError(false); setContactLink(''); }} invalid={typeError} buttonRef={typeButton} /><label htmlFor="contact-message">Conte um pouco sobre o projeto</label><textarea id="contact-message" name="message" placeholder="Local, necessidades, momento do projeto…" rows={2} maxLength={1500} required /><button className="submit-button" type="submit">Preparar conversa <ArrowUpRight size={20} /></button><p className="form-note">Sua mensagem será preparada para o WhatsApp. O envio é feito por você.</p>{contactLink && <div className="contact-result" role="status"><p>Mensagem pronta. Continue no WhatsApp para enviar.</p><a href={contactLink} target="_blank" rel="noreferrer" onClick={() => trackEvent('whatsapp_conversation_started', { project_type: projectType })}>Abrir conversa <ArrowUpRight size={18} /></a></div>}</form></div></section>
+      <section className="contact-section section-pad" id="contato" aria-labelledby="contact-title"><div className="contact-top" data-reveal><p className="eyebrow">05 / VAMOS CONSTRUIR O PRÓXIMO PASSO</p><Symbol /></div><div className="contact-grid"><div data-reveal><h2 id="contact-title">Seu próximo<br />projeto começa<br />com uma <em>conversa.</em></h2><a className="contact-email" href={`mailto:${contact.email}`} onClick={() => trackEvent('contact_link_click', { channel: 'email', email: contact.email, location: 'contact_section' })}>{contact.email} <ArrowUpRight size={19} /></a><a className="contact-phone" href={contact.whatsapp} target="_blank" rel="noreferrer" onClick={() => trackEvent('contact_link_click', { channel: 'whatsapp_direct', phone: contact.phone, location: 'contact_section' })}>{contact.phone}</a></div><form className="contact-form" onSubmit={composeContact} onChange={() => { setContactLink(''); if (contactStatus !== 'idle') { setContactStatus('idle'); setContactFeedback(''); } }}><div className="channel-switch" role="group" aria-label="Canal de contato"><button type="button" aria-pressed={contactChannel === 'email'} onClick={() => { setContactChannel('email'); setContactLink(''); setContactStatus('idle'); setContactFeedback(''); }}>E-mail</button><button type="button" aria-pressed={contactChannel === 'whatsapp'} onClick={() => { setContactChannel('whatsapp'); setContactLink(''); setContactStatus('idle'); setContactFeedback(''); }}>WhatsApp</button></div><label htmlFor="contact-name">Como podemos chamar você?</label><input id="contact-name" name="name" placeholder="Seu nome" required maxLength={100} autoComplete="name" />{contactChannel === 'email' && <><label htmlFor="contact-email">Seu e-mail</label><input id="contact-email" name="email" type="email" placeholder="voce@empresa.com.br" required maxLength={150} autoComplete="email" /><input type="text" name="_honey" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" /></>}<label htmlFor="contact-type">O que você está planejando?</label><ProjectTypePicker value={projectType} onChange={value => { setProjectType(value); setTypeError(false); setContactLink(''); }} invalid={typeError} buttonRef={typeButton} /><label htmlFor="contact-message">Conte um pouco sobre o projeto</label><textarea id="contact-message" name="message" placeholder="Local, necessidades, momento do projeto…" rows={2} maxLength={1500} required /><button className="submit-button" type="submit" disabled={contactStatus === 'sending'}>{contactChannel === 'email' ? (contactStatus === 'sending' ? 'Enviando…' : 'Enviar por e-mail') : 'Preparar conversa'} <ArrowUpRight size={20} /></button><p className="form-note">{contactChannel === 'email' ? `Enviamos sua mensagem diretamente para ${contact.email}.` : 'Sua mensagem será preparada para o WhatsApp. O envio é feito por você.'}</p>{contactChannel === 'email' && contactFeedback && <div className="contact-result" role="status"><p>{contactFeedback}</p>{contactStatus === 'error' && <a href={`mailto:${contact.email}`}>Escrever por e-mail <ArrowUpRight size={18} /></a>}</div>}{contactChannel === 'whatsapp' && contactLink && <div className="contact-result" role="status"><p>Mensagem pronta. Continue no WhatsApp para enviar.</p><a href={contactLink} target="_blank" rel="noreferrer" onClick={() => trackEvent('whatsapp_conversation_started', { project_type: projectType })}>Abrir conversa <ArrowUpRight size={18} /></a></div>}</form></div></section>
     </main>
     <footer className="site-footer" aria-label="Rodapé">
       <div className="footer-grid">

@@ -174,6 +174,10 @@
     .contact-email{display:inline-flex;align-items:center;gap:14px;font-size:14px;overflow-wrap:anywhere}
     .contact-phone{display:block;width:max-content;font-size:12px;margin-top:14px;opacity:.82}
 
+    .channel-switch{display:inline-flex;border:1px solid #f3f0e840;margin-bottom:28px}
+    .channel-switch button{padding:9px 18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d8dfd8;background:transparent;border:0;cursor:pointer;transition:background .25s,color .25s}
+    .channel-switch button[aria-pressed="true"]{background:#f3f0e8;color:#203c40;font-weight:500}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .contact-form label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;display:block;margin:0 0 8px;color:#d8dfd8}
     .contact-form input,.contact-form select,.contact-form textarea{border:0;border-bottom:1px solid #f3f0e845;display:block;border-radius:0;background:transparent;color:var(--paper);width:100%;padding:10px 0 14px;margin-bottom:26px;font-size:13px;resize:vertical}
     .contact-form option{color:var(--ink);background:var(--paper)}
@@ -421,8 +425,19 @@
           </div>
 
           <form class="contact-form" id="clinic-form">
+            <div class="channel-switch" role="group" aria-label="Canal de contato">
+              <button type="button" data-channel="email" aria-pressed="true">E-mail</button>
+              <button type="button" data-channel="whatsapp" aria-pressed="false">WhatsApp</button>
+            </div>
+
             <label for="c-name">Seu nome</label>
             <input id="c-name" name="name" placeholder="Como podemos chamar você?" required maxlength="100" autocomplete="name">
+
+            <div id="c-email-wrap">
+              <label for="c-email">Seu e-mail</label>
+              <input id="c-email" name="email" type="email" placeholder="voce@empresa.com.br" required maxlength="150" autocomplete="email">
+              <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </div>
 
             <label for="c-city">Cidade do imóvel</label>
             <input id="c-city" name="city" placeholder="Ex.: Americana, SP" required maxlength="100">
@@ -441,11 +456,11 @@
             <label for="c-details">Detalhes, área aproximada ou planta</label>
             <textarea id="c-details" name="details" rows="2" placeholder="Conte brevemente sobre o espaço, metragem e prazo pretendido…" maxlength="1200"></textarea>
 
-            <button class="submit-button" type="submit">Preparar conversa no WhatsApp <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
-            <p class="form-note">Sua mensagem será montada automaticamente para o WhatsApp. Você revisa e envia.</p>
+            <button class="submit-button" id="c-submit" type="submit">Enviar por e-mail <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+            <p class="form-note" id="c-note">Enviamos sua mensagem diretamente para contato@stivalarquitetura.com.br.</p>
             <div class="contact-result" id="clinic-result" hidden role="status">
-              <p>Mensagem pronta. Continue no WhatsApp para enviar.</p>
-              <a id="clinic-wa-link" href="https://wa.me/5519992109655" target="_blank" rel="noreferrer">Abrir conversa no WhatsApp ↗</a>
+              <p id="clinic-result-text">Mensagem enviada com sucesso para nossa equipe. Em breve responderemos no seu e-mail.</p>
+              <a id="clinic-wa-link" href="https://wa.me/5519992109655" target="_blank" rel="noreferrer" hidden>Abrir conversa no WhatsApp ↗</a>
             </div>
           </form>
         </div>
@@ -499,19 +514,89 @@
 
       var form = document.getElementById('clinic-form');
       var result = document.getElementById('clinic-result');
+      var resultText = document.getElementById('clinic-result-text');
       var link = document.getElementById('clinic-wa-link');
+      var emailWrap = document.getElementById('c-email-wrap');
+      var emailInput = document.getElementById('c-email');
+      var submitBtn = document.getElementById('c-submit');
+      var note = document.getElementById('c-note');
+      var channel = 'email';
+      var channelButtons = form ? form.querySelectorAll('.channel-switch button') : [];
+
+      channelButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          channel = btn.getAttribute('data-channel') || 'email';
+          channelButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+          var isEmail = channel === 'email';
+          if (emailWrap) emailWrap.hidden = !isEmail;
+          if (emailInput) emailInput.required = isEmail;
+          if (submitBtn) submitBtn.firstChild.textContent = isEmail ? 'Enviar por e-mail ' : 'Preparar conversa no WhatsApp ';
+          if (note) note.textContent = isEmail
+            ? 'Enviamos sua mensagem diretamente para contato@stivalarquitetura.com.br.'
+            : 'Sua mensagem será montada automaticamente para o WhatsApp. Você revisa e envia.';
+          if (result) result.hidden = true;
+        });
+      });
+
       if (form && result && link) {
         form.addEventListener('submit', function (e) {
           e.preventDefault();
           var data = new FormData(form);
           var name = String(data.get('name') || '').trim();
+          var email = String(data.get('email') || '').trim();
+          var honey = String(data.get('_honey') || '').trim();
           var city = String(data.get('city') || '').trim();
           var activity = String(data.get('activity') || '').trim();
           var stage = String(data.get('stage') || '').trim();
           var details = String(data.get('details') || '').trim();
+
+          if (channel === 'email') {
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.firstChild.textContent = 'Enviando… '; }
+            result.hidden = true;
+            fetch('https://formsubmit.co/ajax/contato@stivalarquitetura.com.br', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({
+                name: name,
+                email: email,
+                _replyto: email,
+                _subject: 'Orçamento de clínica — ' + city,
+                _template: 'table',
+                _captcha: 'false',
+                _honey: honey,
+                cidade: city,
+                especialidade: activity,
+                momento: stage,
+                detalhes: details,
+                origem: '/arquitetura-para-clinicas/'
+              })
+            })
+              .then(function (res) { if (!res.ok) throw new Error('Falha'); return res.json(); })
+              .then(function () {
+                if (resultText) resultText.textContent = 'Mensagem enviada com sucesso para nossa equipe. Em breve responderemos no seu e-mail.';
+                link.hidden = true;
+                result.hidden = false;
+                form.reset();
+              })
+              .catch(function () {
+                if (resultText) resultText.textContent = 'Não foi possível enviar automaticamente agora. Você pode escrever para contato@stivalarquitetura.com.br.';
+                link.href = 'mailto:contato@stivalarquitetura.com.br';
+                link.textContent = 'Escrever por e-mail ↗';
+                link.hidden = false;
+                result.hidden = false;
+              })
+              .finally(function () {
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.firstChild.textContent = 'Enviar por e-mail '; }
+              });
+            return;
+          }
+
           var msg = 'Olá, Gustavo! Sou ' + name + '.\nCidade: ' + city + '\nAtividade/Especialidade: ' + activity + '\nMomento: ' + stage + (details ? '\nDetalhes: ' + details : '');
           var url = 'https://wa.me/5519992109655?text=' + encodeURIComponent(msg);
+          if (resultText) resultText.textContent = 'Mensagem pronta. Continue no WhatsApp para enviar.';
           link.href = url;
+          link.textContent = 'Abrir conversa no WhatsApp ↗';
+          link.hidden = false;
           result.hidden = false;
           window.open(url, '_blank', 'noopener,noreferrer');
         });
