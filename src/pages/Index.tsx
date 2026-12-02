@@ -193,26 +193,25 @@ export default function Index() {
       setContactStatus('sending');
       setContactFeedback('');
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${contact.email}`, {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
+            access_key: '8308a51f-0877-43e9-8676-7e06ff8ed338',
+            subject: `Novo contato pelo site — ${type}`,
+            from_name: 'Site Stival Arquitetura',
             name,
             email,
-            _replyto: email,
-            _subject: `Novo contato pelo site — ${type}`,
-            _template: 'table',
-            _captcha: 'false',
-            _honey: honey,
+            replyto: email,
             projeto: type,
-            mensagem: messageText,
+            message: messageText,
             origem: 'Home (stivalarquitetura.com.br)',
+            botcheck: honey,
           }),
         });
-        if (!res.ok) throw new Error('Falha no envio');
         const json = await res.json().catch(() => null);
-        if (json && (json.success === false || json.success === 'false')) {
-          throw new Error(json.message || 'Falha no envio');
+        if (!res.ok || !json || json.success !== true) {
+          throw new Error(json?.message || 'Falha no envio');
         }
         setContactStatus('sent');
         setContactFeedback('Mensagem enviada com sucesso para nossa equipe. Em breve responderemos no seu e-mail.');
@@ -317,7 +316,7 @@ export default function Index() {
           <a className="footer-social" href={contact.instagram} target="_blank" rel="noreferrer" onClick={() => trackEvent('social_link_click', { platform: 'instagram' })}>Instagram <ArrowUpRight size={14} /></a>
         </div>
       </div>
-      <div className="footer-legal"><p>© {new Date().getFullYear()} Stival. Todos os direitos reservados.</p><a href="#inicio" onClick={() => trackEvent('nav_click', { target: 'inicio', label: 'back_to_top' })}>Voltar ao topo <ArrowUpRight size={15} /></a></div>
+      <div className="footer-legal"><p>© {new Date().getFullYear()} Stival. Todos os direitos reservados. · Desenvolvido por <a href="https://romei.ro" target="_blank" rel="noreferrer">ROMEI.RO</a></p><a href="#inicio" onClick={() => trackEvent('nav_click', { target: 'inicio', label: 'back_to_top' })}>Voltar ao topo <ArrowUpRight size={15} /></a></div>
     </footer>
     <dialog ref={menuDialog} className="menu-dialog" onCancel={() => setMenuOpen(false)} onClick={e => { if (e.target === e.currentTarget) setMenuOpen(false); }} aria-labelledby="menu-title"><div className="menu-inner"><div className="menu-head"><img src={logoLight} alt="stival" width="180" /><button autoFocus onClick={() => setMenuOpen(false)} aria-label="Fechar menu"><X /></button></div><h2 id="menu-title" className="sr-only">Navegação</h2><nav aria-label="Menu expandido">{[['O olhar', '#visao'], ['Projetos', '#projetos'], ['Especialidade', '#especialidade'], ['O arquiteto', '#sobre'], ['Vamos conversar', '#contato']].map(([title, id], i) => <a key={id} href={id} onClick={() => { trackEvent('menu_nav_click', { target: id, label: title }); setMenuOpen(false); }}><span>0{i + 1}</span>{title}<ArrowUpRight /></a>)}</nav><a className="menu-email" href={`mailto:${contact.email}`} onClick={() => trackEvent('contact_link_click', { channel: 'email', location: 'menu' })}>{contact.email}</a></div></dialog>
     </div>

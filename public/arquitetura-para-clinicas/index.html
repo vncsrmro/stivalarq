@@ -493,7 +493,7 @@
         </div>
       </div>
       <div class="footer-legal">
-        <p>© 2026 Stival Arquitetura. Todos os direitos reservados.</p>
+        <p>© 2026 Stival Arquitetura. Todos os direitos reservados. · Desenvolvido por <a href="https://romei.ro" target="_blank" rel="noreferrer">ROMEI.RO</a></p>
         <a href="#topo">Voltar ao topo ↗</a>
       </div>
     </div>
@@ -552,27 +552,27 @@
           if (channel === 'email') {
             if (submitBtn) { submitBtn.disabled = true; submitBtn.firstChild.textContent = 'Enviando… '; }
             result.hidden = true;
-            fetch('https://formsubmit.co/ajax/contato@stivalarquitetura.com.br', {
+            fetch('https://api.web3forms.com/submit', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
               body: JSON.stringify({
+                access_key: '8308a51f-0877-43e9-8676-7e06ff8ed338',
+                subject: 'Orçamento de clínica — ' + city,
+                from_name: 'Site Stival Arquitetura',
                 name: name,
                 email: email,
-                _replyto: email,
-                _subject: 'Orçamento de clínica — ' + city,
-                _template: 'table',
-                _captcha: 'false',
-                _honey: honey,
+                replyto: email,
                 cidade: city,
                 especialidade: activity,
                 momento: stage,
-                detalhes: details,
-                origem: '/arquitetura-para-clinicas/'
+                message: details || 'Sem detalhes adicionais.',
+                origem: '/arquitetura-para-clinicas/',
+                botcheck: honey
               })
             })
-              .then(function (res) { if (!res.ok) throw new Error('Falha'); return res.json(); })
-              .then(function (json) {
-                if (json && (json.success === false || json.success === 'false')) throw new Error(json.message || 'Falha');
+              .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
+              .then(function (out) {
+                if (!out.ok || !out.json || out.json.success !== true) throw new Error((out.json && out.json.message) || 'Falha');
                 if (resultText) resultText.textContent = 'Mensagem enviada com sucesso para nossa equipe. Em breve responderemos no seu e-mail.';
                 link.hidden = true;
                 result.hidden = false;
