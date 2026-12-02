@@ -78,7 +78,7 @@ function BrandLoader({ mediaReady, onReveal, reduced }: { mediaReady: boolean; o
   const [gone, setGone] = useState(false);
   useEffect(() => {
     let active = true;
-    const min = window.setTimeout(() => setMinimum(true), reduced ? 0 : 2400);
+    const min = window.setTimeout(() => setMinimum(true), 2400);
     const limit = window.setTimeout(() => setExit(true), 5000);
     document.fonts.ready.then(() => { if (active) setFontsReady(true); });
     return () => { active = false; clearTimeout(min); clearTimeout(limit); };
@@ -87,7 +87,7 @@ function BrandLoader({ mediaReady, onReveal, reduced }: { mediaReady: boolean; o
   useEffect(() => {
     if (!exit) return;
     onReveal();
-    const timer = window.setTimeout(() => setGone(true), reduced ? 0 : 1100);
+    const timer = window.setTimeout(() => setGone(true), 1100);
     return () => clearTimeout(timer);
   }, [exit, onReveal, reduced]);
   useEffect(() => {
