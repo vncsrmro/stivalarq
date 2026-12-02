@@ -127,7 +127,7 @@ export default function Index() {
   const [projectType, setProjectType] = useState('');
   const [typeError, setTypeError] = useState(false);
   const typeButton = useRef<HTMLButtonElement>(null);
-  const reduced = motionOverride ?? systemReduced;
+  const reduced = motionOverride === true;
   const videoPaused = motionOverride === true;
 
   useEffect(() => {
