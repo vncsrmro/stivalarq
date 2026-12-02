@@ -19,7 +19,8 @@ selection={
 manifest={}
 for name,(folder,file) in selection.items():
  p=source/folder/file;im=ImageOps.exif_transpose(Image.open(p)).convert('RGB')
- manifest[name]={'source':str(p.relative_to(ROOT.parent)),'original':im.size,'variants':[]}
+ # Public metadata must not expose client names or private source paths.
+ manifest[name]={'original':im.size,'variants':[]}
  for width in [800,1600,2200] if name=='hero' else [800,1600]:
   out=im.copy();out.thumbnail((width,width*2));dest=ROOT/'public/media'/f'{name}-{width}.webp';out.save(dest,'WEBP',quality=86,method=6)
   manifest[name]['variants'].append({'file':dest.name,'width':out.width,'height':out.height,'bytes':dest.stat().st_size})

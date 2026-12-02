@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
-import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Plus, Minus, X, Pause, Play } from 'lucide-react';
-import { contact, media, projects, services, type MediaSlot } from '@/data/stival';
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Plus, Minus, X, Pause, Play } from 'lucide-react';
+import { contact, media, services, type MediaSlot } from '@/data/stival';
 import { ProjectTypePicker } from '@/components/ProjectTypePicker';
 import { trackEvent, identifyUser } from '@/lib/himetrica';
 import '@/styles/stival.css';
+import { ProjectShowcase } from '@/components/ProjectShowcase';
 
 const logoLight = '/brand/logo-marfim.svg';
 const logoDark = '/brand/logo-petroleo.svg';
@@ -106,15 +107,9 @@ function BrandLoader({ mediaReady, onReveal, reduced }: { mediaReady: boolean; o
 
 export default function Index() {
   const root = useRef<HTMLDivElement>(null);
-  const projectSection = useRef<HTMLElement>(null);
-  const projectTrack = useRef<HTMLDivElement>(null);
   const menuDialog = useRef<HTMLDialogElement>(null);
-  const projectDialog = useRef<HTMLDialogElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [project, setProject] = useState<number | null>(null);
-  const [slide, setSlide] = useState(0);
-  const [activeProject, setActiveProject] = useState(0);
   const [service, setService] = useState<number | null>(0);
   const [systemReduced, setSystemReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [motionOverride, setMotionOverride] = useState<boolean | null>(() => {
@@ -163,14 +158,6 @@ export default function Index() {
         const r = manifestoEl.getBoundingClientRect();
         el.style.setProperty('--read', `${reduced ? 1.4 : clamp((h * .85 - r.top) / (h * .64), 0, 1.4)}`);
       }
-      if (projectSection.current && projectTrack.current) {
-        const r = projectSection.current.getBoundingClientRect();
-        const p = window.innerWidth > 900 && !reduced ? clamp(-r.top / Math.max(r.height - h, 1)) : 0;
-        const distance = Math.max(projectTrack.current.scrollWidth - window.innerWidth, 0);
-        projectTrack.current.style.transform = `translate3d(${-p * distance}px,0,0)`;
-        setActiveProject(Math.min(2, Math.round(p * 2)));
-        el.style.setProperty('--project-progress', `${p}`);
-      }
       if (interlude) {
         const r = interlude.getBoundingClientRect();
         el.style.setProperty('--interlude-y', `${reduced ? 0 : clamp((h - r.top) / (h + r.height)) * 90 - 45}px`);
@@ -182,28 +169,11 @@ export default function Index() {
     return () => { window.removeEventListener('scroll', request); window.removeEventListener('resize', request); cancelAnimationFrame(frame); };
   }, [reduced]);
   useEffect(() => { if (menuOpen) menuDialog.current?.showModal(); else menuDialog.current?.close(); }, [menuOpen]);
-  useEffect(() => { if (project !== null) projectDialog.current?.showModal(); else projectDialog.current?.close(); }, [project]);
   useEffect(() => {
-    if (!menuOpen && project === null) return;
+    if (!menuOpen) return;
     const original = document.body.style.overflow; document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = original; };
-  }, [menuOpen, project]);
-
-  function goProject(index: number) {
-    const target = projectSection.current;
-    if (!target) return;
-    if (reduced || window.innerWidth <= 900) target.querySelectorAll('.project-card')[index]?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
-    else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + ((target.offsetHeight - window.innerHeight) * index / 2), behavior: 'smooth' });
-  }
-
-  function openProject(index: number) {
-    const selected = projects[index];
-    if (selected) {
-      trackEvent('project_opened', { project_id: selected.id, project_name: selected.name, client: selected.client });
-    }
-    setSlide(0);
-    setProject(index);
-  }
+  }, [menuOpen]);
 
   function composeContact(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -232,7 +202,6 @@ export default function Index() {
     }
   }
 
-  const current = project === null ? null : projects[project];
 
   return <div ref={root} className={`stival-site ${ready ? 'is-ready' : ''} ${reduced ? 'reduce-motion' : 'motion-enabled'}`}>
     <BrandLoader mediaReady={heroReady} onReveal={revealSite} reduced={reduced} />
@@ -242,8 +211,8 @@ export default function Index() {
       <a href="#inicio" aria-label="Stival — início" className="header-logo" onClick={() => trackEvent('nav_click', { target: 'inicio', label: 'logo' })}><img src={logoLight} alt="stival" width="436" height="108" /></a>
       <nav className="desktop-nav" aria-label="Navegação principal">
         <a href="#visao" onClick={() => trackEvent('nav_click', { target: 'visao', label: 'O olhar' })}>O olhar</a>
-        <a href="#projetos" onClick={() => trackEvent('nav_click', { target: 'projetos', label: 'Projetos' })}>Projetos</a>
-        <a href="#especialidade" onClick={() => trackEvent('nav_click', { target: 'especialidade', label: 'Especialidade' })}>Especialidade</a>
+        <a href="/projetos/" onClick={() => trackEvent('nav_click', { target: '/projetos/', label: 'Portfólio' })}>Portfólio</a>
+        <a href="/arquitetura-para-clinicas/">Clínicas e consultórios</a>
         <a href="#sobre" onClick={() => trackEvent('nav_click', { target: 'sobre', label: 'O arquiteto' })}>O arquiteto</a>
       </nav>
       <div className="header-actions">
@@ -275,10 +244,8 @@ export default function Index() {
         <h2 id="manifesto-title" className="manifesto-text">{manifesto.split(' ').map((word, i, words) => <span key={i} className="manifesto-word" style={{ '--word': i / words.length } as CSSProperties}>{word} </span>)}</h2>
         <div className="manifesto-bottom" data-reveal><span className="small-index">(ST)</span><p>Conectamos arquitetura, operação e experiência humana. Um olhar especializado para transformar necessidades complexas em ambientes claros, funcionais e acolhedores.</p><a href="#especialidade" className="text-link" onClick={() => trackEvent('cta_click', { location: 'manifesto', label: 'Conheça a nossa atuação' })}>Conheça a nossa atuação <ArrowUpRight size={20} /></a></div>
       </section>
-      <section className="project-section" id="projetos" ref={projectSection} aria-labelledby="projects-title"><div className="project-sticky">
-        <div className="project-heading"><div><p className="eyebrow">02 / PROJETOS SELECIONADOS</p><h2 id="projects-title">O cuidado ganha forma<span>.</span></h2></div><div className="project-controls"><span className="project-count">0{activeProject + 1}<span> / 03</span></span><button onClick={() => goProject(Math.max(0, activeProject - 1))} aria-label="Projeto anterior" disabled={activeProject === 0 && !reduced}><ArrowLeft size={20} /></button><button onClick={() => goProject(Math.min(2, activeProject + 1))} aria-label="Próximo projeto" disabled={activeProject === 2 && !reduced}><ArrowRight size={20} /></button></div></div>
-        <div className="project-window"><div ref={projectTrack} className="project-track">{projects.map((item, i) => <article className="project-card" key={item.id}><button className="project-image-button" onClick={() => openProject(i)} aria-label={`Ver projeto: ${item.name}`}><Picture name={item.image} alt={item.alt} /><div className="project-image-shade" /><div className="project-image-top"><span>{item.category}</span><span>{item.number} / 03</span></div><h3>{item.title.split('\n').map((line, n) => <span key={n}>{line}</span>)}</h3><span className="project-open">Explorar projeto <ArrowUpRight size={20} /></span><span className="project-round"><ArrowUpRight /></span></button><div className="project-caption"><div><h4>{item.name}</h4><span>{item.client}</span></div><span>ESTUDO DE PROJETO / 3D</span></div></article>)}</div></div><div className="project-meter"><span /></div>
-      </div></section>
+      <ProjectShowcase />
+      <section className="spaces-editorial section-pad" aria-labelledby="spaces-title"><div className="spaces-heading"><div><p className="eyebrow">UM NOVO OLHAR PARA CADA AMBIENTE</p><h2 id="spaces-title">O cuidado mora<br />nos <em>detalhes.</em></h2></div><div><p>Da espera à coleta, espaços que acolhem diferentes momentos. Conheça os interiores e a organização de um laboratório de análises clínicas.</p><a className="text-link" href="/projetos/projeto-laboratorio-analises-clinicas/">Explorar o projeto completo</a></div></div><div className="spaces-mosaic"><a href="/projetos/projeto-laboratorio-analises-clinicas/" className="spaces-main"><Picture name="laboratorio-espera" alt="Espera de laboratório com sofás claros, madeira e vegetação" /><span>Tempo de acolher<small>ESPERA E CONVIVÊNCIA</small></span></a><a href="/projetos/projeto-laboratorio-analises-clinicas/"><Picture name="laboratorio-coleta-infantil" alt="Coleta infantil com divisórias verdes e ilustrações de animais" /><span>Na escala da infância<small>AMBIENTES DE COLETA</small></span></a><a href="/projetos/projeto-laboratorio-analises-clinicas/"><Picture name="laboratorio-mae-bebe" alt="Ambiente de apoio para mãe e bebê com bancada e poltrona" /><span>Um momento reservado<small>CONFORTO E APOIO</small></span></a></div><div className="spaces-foot"><span>Estudo de projeto · Visualizações 3D</span><a href="/projetos/">Conheça todos os projetos</a></div></section>
       <section className="interlude" aria-labelledby="interlude-title"><Film slot={media.interlude} paused={videoPaused} onProgress={seconds => setConceptPhase(Math.min(3, Math.floor(seconds / 5)))} /><div className="interlude-shade" /><div className="interlude-copy" data-reveal><p className="eyebrow">TÉCNICA E SENSIBILIDADE, NO MESMO PROJETO.</p><h2 id="interlude-title">A escala é do projeto.<br />O olhar é humano.</h2><div className="interlude-action"><a className="circle-link" href="#especialidade" aria-label="Conheça a especialidade"><ArrowDown size={25} /></a><span>DA IDEIA AO ESPAÇO QUE CUIDA</span></div></div><div className="interlude-filmline" aria-hidden="true"><div className="interlude-phases">{['VISÃO', 'TRAÇO', 'MATÉRIA', 'ESPAÇO'].map((phase, index) => <span key={phase} className={conceptPhase === index ? 'is-current' : ''}><i />{String(index + 1).padStart(2, '0')} / {phase}</span>)}</div></div></section>
       <section className="expertise section-pad" id="especialidade" aria-labelledby="expertise-title"><div className="expertise-intro" data-reveal><p className="eyebrow">03 / ESPECIALIDADE</p><h2 id="expertise-title">Visão integrada.<br /><span>Decisões precisas.</span></h2><p>Do planejamento aos detalhes que fazem a diferença no cotidiano de um ambiente de saúde.</p></div><div className="expertise-layout"><div className="service-visual" data-reveal><Picture name={services[service ?? 0].image} alt={services[service ?? 0].alt} key={service ?? 0} /><span>IMAGEM CONCEITUAL · {services[service ?? 0].title.toUpperCase()}</span></div><div className="service-list">{services.map((item, i) => <div className={`service-row ${service === i ? 'is-open' : ''}`} key={item.title}><button aria-expanded={service === i} aria-controls={`service-${i}`} onClick={() => { const next = service === i ? null : i; if (next !== null) trackEvent('service_expanded', { service_index: i + 1, title: item.title }); setService(next); }}><span className="service-number">0{i + 1}</span><h3>{item.title}</h3>{service === i ? <Minus size={20} /> : <Plus size={20} />}</button><div id={`service-${i}`} className="service-detail" hidden={service !== i}><p>{item.detail}</p><span>{item.tags}</span></div></div>)}</div></div></section>
       <section className="about section-pad" id="sobre" aria-labelledby="about-title"><div className="about-photo" data-reveal><div className="about-photo-frame"><img src="/media/gustavo-atual-1200.webp" srcSet="/media/gustavo-atual-600.webp 600w, /media/gustavo-atual-1200.webp 1122w" sizes="(max-width: 600px) calc(100vw - 64px), 42vw" alt="Retrato atualizado de Gustavo Stival, arquiteto e urbanista" loading="lazy" width="1122" height="1402" /></div><div className="about-photo-footer"><span>GUSTAVO STIVAL<br />ARQUITETO E URBANISTA</span><Symbol /></div></div><div className="about-copy" data-reveal><p className="eyebrow">04 / QUEM ESTÁ À FRENTE</p><h2 id="about-title">Um olhar atento.<br />Uma visão de<br /><em>conjunto.</em></h2><p>À frente do escritório, Gustavo Stival reúne sua trajetória em arquitetura e urbanismo à especialização em ambientes de saúde.</p><p>Da complexidade de um hospital à experiência de uma clínica, cada projeto parte da escuta e de uma compreensão cuidadosa de quem vai ocupar o espaço.</p><a className="text-link" href="#contato" onClick={() => trackEvent('cta_click', { location: 'about', label: 'Converse com o Gustavo' })}>Converse com o Gustavo <ArrowUpRight size={20} /></a></div></section>
@@ -294,7 +261,7 @@ export default function Index() {
         <nav className="footer-column" aria-label="Navegação do rodapé">
           <h2>Explore</h2>
           <a href="#visao" onClick={() => trackEvent('nav_click', { target: 'visao', label: 'footer_visao' })}>Nosso olhar</a>
-          <a href="#projetos" onClick={() => trackEvent('nav_click', { target: 'projetos', label: 'footer_projetos' })}>Projetos</a>
+          <a href="/projetos/">Todos os projetos</a>
           <a href="#especialidade" onClick={() => trackEvent('nav_click', { target: 'especialidade', label: 'footer_especialidade' })}>Especialidade</a>
           <a href="/arquitetura-para-clinicas/">Arquitetura para clínicas e consultórios</a>
           <a href="#sobre" onClick={() => trackEvent('nav_click', { target: 'sobre', label: 'footer_sobre' })}>Gustavo Stival</a>
@@ -308,8 +275,7 @@ export default function Index() {
       </div>
       <div className="footer-legal"><p>© {new Date().getFullYear()} Stival. Todos os direitos reservados.</p><a href="#inicio" onClick={() => trackEvent('nav_click', { target: 'inicio', label: 'back_to_top' })}>Voltar ao topo <ArrowUpRight size={15} /></a></div>
     </footer>
-    <dialog ref={menuDialog} className="menu-dialog" onCancel={() => setMenuOpen(false)} onClick={e => { if (e.target === e.currentTarget) setMenuOpen(false); }} aria-labelledby="menu-title"><div className="menu-inner"><div className="menu-head"><img src={logoLight} alt="stival" width="180" /><button autoFocus onClick={() => setMenuOpen(false)} aria-label="Fechar menu"><X /></button></div><h2 id="menu-title" className="sr-only">Navegação</h2><nav aria-label="Menu expandido">{[['O olhar', 'visao'], ['Projetos', 'projetos'], ['Especialidade', 'especialidade'], ['O arquiteto', 'sobre'], ['Vamos conversar', 'contato']].map(([title, id], i) => <a key={id} href={`#${id}`} onClick={() => { trackEvent('menu_nav_click', { target: id, label: title }); setMenuOpen(false); }}><span>0{i + 1}</span>{title}<ArrowUpRight /></a>)}</nav><a className="menu-email" href={`mailto:${contact.email}`} onClick={() => trackEvent('contact_link_click', { channel: 'email', location: 'menu' })}>{contact.email}</a></div></dialog>
-    <dialog ref={projectDialog} className="project-dialog" aria-labelledby="project-modal-title" onCancel={() => setProject(null)} onClick={e => { if (e.target === e.currentTarget) setProject(null); }} onKeyDown={e => { if (!current) return; if (e.key === 'ArrowRight') { e.preventDefault(); const next = (slide + 1) % current.gallery.length; setSlide(next); trackEvent('gallery_navigation', { project: current.name, slide: next + 1 }); } if (e.key === 'ArrowLeft') { e.preventDefault(); const prev = (slide - 1 + current.gallery.length) % current.gallery.length; setSlide(prev); trackEvent('gallery_navigation', { project: current.name, slide: prev + 1 }); } }}>{current && <div className="project-dialog-inner"><div className="project-dialog-head"><p className="eyebrow">{current.client}</p><button autoFocus onClick={() => setProject(null)} aria-label="Fechar projeto"><X /></button></div><div className="gallery-image"><Picture name={current.gallery[slide]} alt={`${current.alt} — vista ${slide + 1}`} eager /><div className="gallery-buttons"><button onClick={() => { const prev = (slide - 1 + current.gallery.length) % current.gallery.length; setSlide(prev); trackEvent('gallery_navigation', { project: current.name, slide: prev + 1 }); }} aria-label="Imagem anterior"><ArrowLeft /></button><span aria-live="polite">{slide + 1} / {current.gallery.length}</span><button onClick={() => { const next = (slide + 1) % current.gallery.length; setSlide(next); trackEvent('gallery_navigation', { project: current.name, slide: next + 1 }); }} aria-label="Próxima imagem"><ArrowRight /></button></div></div><div className="project-dialog-copy"><div><h2 id="project-modal-title">{current.name}</h2><span>{current.place} · Estudo de projeto / visualização 3D</span></div><p>{current.description}</p></div><a className="text-link" href="#contato" onClick={() => { trackEvent('cta_click', { location: 'project_modal', project_name: current.name }); setProject(null); }}>Conversar sobre um projeto <ArrowUpRight size={20} /></a></div>}</dialog>
+    <dialog ref={menuDialog} className="menu-dialog" onCancel={() => setMenuOpen(false)} onClick={e => { if (e.target === e.currentTarget) setMenuOpen(false); }} aria-labelledby="menu-title"><div className="menu-inner"><div className="menu-head"><img src={logoLight} alt="stival" width="180" /><button autoFocus onClick={() => setMenuOpen(false)} aria-label="Fechar menu"><X /></button></div><h2 id="menu-title" className="sr-only">Navegação</h2><nav aria-label="Menu expandido">{[['O olhar', '#visao'], ['Portfólio', '/projetos/'], ['Clínicas e consultórios', '/arquitetura-para-clinicas/'], ['O arquiteto', '#sobre'], ['Vamos conversar', '#contato']].map(([title, id], i) => <a key={id} href={id} onClick={() => { trackEvent('menu_nav_click', { target: id, label: title }); setMenuOpen(false); }}><span>0{i + 1}</span>{title}<ArrowUpRight /></a>)}</nav><a className="menu-email" href={`mailto:${contact.email}`} onClick={() => trackEvent('contact_link_click', { channel: 'email', location: 'menu' })}>{contact.email}</a></div></dialog>
     </div>
   </div>;
 }

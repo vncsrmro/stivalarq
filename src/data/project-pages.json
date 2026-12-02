@@ -1,0 +1,307 @@
+[
+  {
+    "slug": "projeto-laboratorio-analises-clinicas",
+    "title": "Projeto de laboratório de análises clínicas",
+    "category": "Laboratórios e postos de coleta",
+    "intro": "Um percurso de cuidado, da espera à coleta. Interiores que aproximam luz natural, vegetação e espaços reservados para diferentes formas de atendimento.",
+    "cover": "laboratorio-circulacao",
+    "description": "Conheça o projeto de um laboratório de análises clínicas: áreas de espera, boxes de coleta, atendimento infantil e planta humanizada pela Stival Arquitetura.",
+    "sections": [
+      {
+        "title": "A espera também faz parte do cuidado",
+        "text": "Áreas de estar distribuídas ao longo do percurso oferecem diferentes possibilidades de permanência. Tons suaves, madeira e vegetação compõem os ambientes, enquanto as aberturas trazem luz natural para o interior.",
+        "images": [
+          [
+            "laboratorio-espera",
+            "Espera central com sofás claros, poltronas e vegetação"
+          ],
+          [
+            "laboratorio-materialidade",
+            "Detalhe da madeira, dos estofados e da vegetação na área de espera"
+          ],
+          [
+            "laboratorio-circulacao",
+            "Vista elevada das áreas de espera conectadas pela circulação"
+          ]
+        ]
+      },
+      {
+        "title": "Diferentes atendimentos, diferentes espaços",
+        "text": "O estudo reúne boxes individuais, sala de coleta com maca e uma área com poltronas para permanências mais longas. As imagens mostram como mobiliário, divisórias e bancadas organizam cada situação de atendimento.",
+        "images": [
+          [
+            "laboratorio-boxes-coleta",
+            "Conjunto de boxes de coleta com divisórias de vidro"
+          ],
+          [
+            "laboratorio-box-individual",
+            "Box individual com poltrona e bancada de apoio"
+          ],
+          [
+            "laboratorio-coleta-maca",
+            "Sala de coleta com maca junto à janela"
+          ],
+          [
+            "laboratorio-curva-glicemica",
+            "Poltronas dispostas na sala de curva glicêmica"
+          ],
+          [
+            "laboratorio-sala-atendimento",
+            "Sala de atendimento com maca, bancada e iluminação natural"
+          ]
+        ]
+      },
+      {
+        "title": "Acolhimento em cada escala",
+        "text": "O universo infantil aparece nas cores, no mobiliário e nas ilustrações. A proposta também apresenta ambientes de espera reservada, coleta individual e apoio para mãe e bebê, ampliando as possibilidades de acolhimento dentro do laboratório.",
+        "images": [
+          [
+            "laboratorio-espera-infantil",
+            "Espera infantil com mesa baixa e painel ilustrado de montanhas"
+          ],
+          [
+            "laboratorio-coleta-infantil",
+            "Área de coleta infantil com divisórias verdes e ilustrações de animais"
+          ],
+          [
+            "laboratorio-coleta-acolhimento",
+            "Sala de coleta individual com poltrona e tons suaves"
+          ],
+          [
+            "laboratorio-espera-reservada",
+            "Espera reservada com poltronas azuis e painel ilustrado"
+          ],
+          [
+            "laboratorio-mae-bebe",
+            "Ambiente de apoio para mãe e bebê com poltrona e bancada"
+          ],
+          [
+            "laboratorio-sanitario-acessivel",
+            "Estudo de sanitário com barras de apoio"
+          ]
+        ]
+      }
+    ],
+    "plan": "laboratorio-planta-humanizada",
+    "displayTitle": "Laboratório de análises clínicas",
+    "group": "laboratorio",
+    "coverAlt": "Vista elevada das áreas de espera e circulação central do laboratório com iluminação natural"
+  },
+  {
+    "slug": "projeto-posto-enfermagem-americana",
+    "title": "Projeto de posto de enfermagem em Americana",
+    "category": "Arquitetura hospitalar · Americana, SP",
+    "intro": "O posto de enfermagem como ponto de encontro entre equipe, circulação e atendimento. Um estudo que coloca a organização do trabalho no centro das decisões de espaço.",
+    "cover": "hero",
+    "description": "Projeto de posto de enfermagem em Americana, SP, pela Stival Arquitetura. Veja o estudo de bancadas, circulação e espaços de trabalho em imagens 3D.",
+    "sections": [
+      {
+        "title": "Um ponto de referência para a equipe",
+        "text": "O balcão acompanha o encontro entre as circulações e torna o posto reconhecível no percurso. Superfícies claras e painéis de madeira definem o conjunto, com áreas de apoio próximas aos espaços de trabalho.",
+        "images": [
+          [
+            "enfermagem",
+            "Vista do posto de enfermagem com balcão claro e painéis de madeira"
+          ],
+          [
+            "enfermagem-2",
+            "Balcão do posto de enfermagem junto à circulação hospitalar"
+          ]
+        ]
+      },
+      {
+        "title": "A organização vista de perto",
+        "text": "Na área interna, bancadas e assentos estruturam as estações de trabalho. Os fechamentos envidraçados mantêm a relação visual com o entorno. As perspectivas apresentam o estudo arquitetônico e suas relações de espaço.",
+        "images": [
+          [
+            "enfermagem-3",
+            "Estações de trabalho na área interna do posto de enfermagem"
+          ],
+          [
+            "hero",
+            "Vista frontal da bancada de atendimento do posto de enfermagem"
+          ]
+        ]
+      }
+    ],
+    "displayTitle": "Postos de enfermagem",
+    "group": "hospital",
+    "coverAlt": "Posto de enfermagem com bancada clara e painéis de madeira"
+  },
+  {
+    "slug": "projeto-uti-isolamento-americana",
+    "title": "Projeto de UTI e isolamento em Americana",
+    "category": "Arquitetura hospitalar · Americana, SP",
+    "intro": "Leitos, observação e áreas de apoio pensados em conjunto. Um estudo de arquitetura para ambientes hospitalares em que cada relação de espaço participa da rotina de cuidado.",
+    "cover": "uti",
+    "description": "Conheça o estudo de projeto de UTI e isolamento em Americana, SP. Imagens 3D dos leitos, divisórias e áreas de apoio pela Stival Arquitetura.",
+    "sections": [
+      {
+        "title": "Visibilidade e proximidade",
+        "text": "O estudo aproxima a área de trabalho dos ambientes de atendimento. Divisórias envidraçadas e aberturas internas permitem compreender a relação entre os leitos e os espaços de observação nas perspectivas do projeto.",
+        "images": [
+          [
+            "uti",
+            "Área de trabalho próxima aos leitos, com divisórias envidraçadas"
+          ],
+          [
+            "uti-2",
+            "Detalhe dos fechamentos e do lavatório entre os ambientes"
+          ]
+        ]
+      },
+      {
+        "title": "A escala do leito",
+        "text": "A vista interna apresenta o leito e o mobiliário de apoio. Materiais claros e planos de madeira compõem o ambiente, enquanto a disposição dos elementos evidencia as diferentes áreas de uso ao redor da cama.",
+        "images": [
+          [
+            "uti-3",
+            "Estudo do leito com mobiliário de apoio e painel de madeira"
+          ]
+        ]
+      }
+    ],
+    "displayTitle": "UTI e isolamento",
+    "group": "hospital",
+    "coverAlt": "Área de observação dos leitos com divisórias de vidro"
+  },
+  {
+    "slug": "projeto-clinica-consultorios-interiores",
+    "title": "Clínica médica e consultórios integrados",
+    "category": "Clínicas e consultórios",
+    "intro": "Recepção acolhedora, circulação intuitiva e consultórios preparados para atendimento multiprofissional com conforto térmico, acústico e visual.",
+    "cover": "service-interiores",
+    "description": "Projeto de interiores e planejamento espacial para clínica médica e consultórios: recepção, circulação, consultório acessível e compatibilização BIM.",
+    "sections": [
+      {
+        "title": "Recepção e primeira impressão",
+        "text": "Madeira ripada, pedra clara e iluminação indireta estruturam a chegada do paciente, criando um ambiente calmo que reduz a tensão antes da consulta.",
+        "images": [
+          [
+            "service-interiores",
+            "Recepção de clínica com marcenaria em madeira, pedra clara e vegetação"
+          ],
+          [
+            "recepcao",
+            "Balcão de atendimento integrado à sala de espera"
+          ],
+          [
+            "service-arquitetura",
+            "Estudo de fluxos e setorização entre espera e área técnica"
+          ]
+        ]
+      },
+      {
+        "title": "Consultórios, acessibilidade e compatibilização",
+        "text": "Cada consultório é desenhado com bancadas ergonômicas, lavatórios de fácil higienização e infraestrutura compatibilizada em BIM para obra previsível.",
+        "images": [
+          [
+            "service-adequacoes",
+            "Consultório clínico acessível com iluminação natural e marcenaria sob medida"
+          ],
+          [
+            "service-bim",
+            "Compatibilização técnica e detalhamento de instalações"
+          ]
+        ]
+      }
+    ],
+    "displayTitle": "Clínica e consultórios",
+    "group": "clinicas",
+    "coverAlt": "Recepção acolhedora e bem iluminada de clínica de saúde com marcenaria em madeira, pedra clara e vegetação"
+  },
+  {
+    "slug": "projeto-espaco-infantil-acolhimento-saude",
+    "title": "Espaço infantil e acolhimento sensorial",
+    "category": "Clínicas e atendimento humanizado",
+    "intro": "Ambientes pensados para reduzir a ansiedade infantil e oferecer conforto reservado para famílias, gestantes e atendimentos sensoriais.",
+    "cover": "laboratorio-espera-infantil",
+    "description": "Projeto de espera infantil, sala de coleta lúdica, atendimento sensorial reservado e espaço mãe e bebê para ambientes de saúde.",
+    "sections": [
+      {
+        "title": "Escala lúdica e luz natural",
+        "text": "Mobiliário na altura das crianças, ilustrações suaves e abertura para jardim interno transformam o tempo de espera em uma experiência tranquila.",
+        "images": [
+          [
+            "laboratorio-espera-infantil",
+            "Espera infantil com mesa baixa e painel ilustrado de montanhas"
+          ],
+          [
+            "laboratorio-coleta-infantil",
+            "Área de coleta infantil com divisórias verdes e ilustrações de animais"
+          ]
+        ]
+      },
+      {
+        "title": "Privacidade e apoio às famílias",
+        "text": "Salas reservadas com controle de estímulos visuais e espaço dedicado para mãe e bebê garantem acolhimento em diferentes momentos do atendimento.",
+        "images": [
+          [
+            "laboratorio-coleta-acolhimento",
+            "Sala de coleta individual com poltrona e tons suaves"
+          ],
+          [
+            "laboratorio-espera-reservada",
+            "Espera reservada com poltronas azuis e painel ilustrado"
+          ],
+          [
+            "laboratorio-mae-bebe",
+            "Ambiente de apoio para mãe e bebê com poltrona e bancada"
+          ]
+        ]
+      }
+    ],
+    "displayTitle": "Espaço infantil e acolhimento",
+    "group": "clinicas",
+    "coverAlt": "Espera infantil do laboratório com painel de montanhas, vegetação e mobiliário baixo"
+  },
+  {
+    "slug": "projeto-boxes-coleta-salas-atendimento",
+    "title": "Boxes de coleta e salas clínicas",
+    "category": "Laboratórios e diagnóstico",
+    "intro": "Organização modular de boxes de coleta, salas de curva glicêmica e atendimento com maca, unindo privacidade, fluxo ágil e ergonomia.",
+    "cover": "laboratorio-boxes-coleta",
+    "description": "Estudo de boxes de coleta com divisórias em vidro, sala de curva glicêmica, coleta com maca e sanitário acessível.",
+    "sections": [
+      {
+        "title": "Boxes modulares e privacidade",
+        "text": "Divisórias em vidro serigrafado e estrutura leve permitem entrada de luz zenital sem abrir mão da privacidade durante a coleta.",
+        "images": [
+          [
+            "laboratorio-boxes-coleta",
+            "Conjunto de boxes de coleta com divisórias de vidro"
+          ],
+          [
+            "laboratorio-box-individual",
+            "Box individual com poltrona e bancada de apoio"
+          ],
+          [
+            "laboratorio-curva-glicemica",
+            "Poltronas dispostas na sala de curva glicêmica"
+          ]
+        ]
+      },
+      {
+        "title": "Salas de apoio e acessibilidade",
+        "text": "Salas com maca, bancadas de apoio e sanitários acessíveis completam o conjunto técnico com circulação desimpedida.",
+        "images": [
+          [
+            "laboratorio-coleta-maca",
+            "Sala de coleta com maca junto à janela"
+          ],
+          [
+            "laboratorio-sala-atendimento",
+            "Sala de atendimento com maca, bancada e iluminação natural"
+          ],
+          [
+            "laboratorio-sanitario-acessivel",
+            "Estudo de sanitário com barras de apoio"
+          ]
+        ]
+      }
+    ],
+    "displayTitle": "Boxes de coleta e salas clínicas",
+    "group": "laboratorio",
+    "coverAlt": "Conjunto de boxes de coleta com divisórias de vidro e iluminação natural"
+  }
+]

@@ -1,6 +1,5 @@
 {
   "hero": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\POSTOS DE ENFERMAGEM ALA01 - UNIMED AMERICANA\\cena 6.png",
     "original": [
       5536,
       3052
@@ -27,7 +26,6 @@
     ]
   },
   "enfermagem": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\POSTOS DE ENFERMAGEM ALA01 - UNIMED AMERICANA\\cena 1.png",
     "original": [
       1659,
       948
@@ -48,7 +46,6 @@
     ]
   },
   "enfermagem-2": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\POSTOS DE ENFERMAGEM ALA01 - UNIMED AMERICANA\\Cena 2.png",
     "original": [
       1315,
       784
@@ -69,7 +66,6 @@
     ]
   },
   "enfermagem-3": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\POSTOS DE ENFERMAGEM ALA01 - UNIMED AMERICANA\\cena 8.png",
     "original": [
       1375,
       771
@@ -90,7 +86,6 @@
     ]
   },
   "uti": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\LEITOS DE UTI ISOLAMENTO - UNIMED AMERICANA\\cena 1.png",
     "original": [
       1232,
       852
@@ -111,7 +106,6 @@
     ]
   },
   "uti-2": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\LEITOS DE UTI ISOLAMENTO - UNIMED AMERICANA\\cena 3.png",
     "original": [
       1232,
       790
@@ -132,7 +126,6 @@
     ]
   },
   "uti-3": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\LEITOS DE UTI ISOLAMENTO - UNIMED AMERICANA\\cena 6.png",
     "original": [
       1232,
       788
@@ -153,7 +146,6 @@
     ]
   },
   "unicoo": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\POSTO DE COLETA UNICOO - PATIO 330\\FACHADA-FINAL-DRGUSTAVO__1 - Photo.jpg",
     "original": [
       1920,
       1080
@@ -174,7 +166,6 @@
     ]
   },
   "unicoo-2": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\POSTO DE COLETA UNICOO - PATIO 330\\FACHADA-FINAL-DRGUSTAVO__4 - Photo.jpg",
     "original": [
       1920,
       1080
@@ -195,7 +186,6 @@
     ]
   },
   "unicoo-3": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\POSTO DE COLETA UNICOO - PATIO 330\\FACHADA-FINAL-DRGUSTAVO__7 - Photo.jpg",
     "original": [
       1920,
       1080
@@ -216,7 +206,6 @@
     ]
   },
   "recepcao": {
-    "source": "MATERIAIS PARA SITE STIVAL ARQUITETURA\\imagens 3D\\02_RADIO01.jpg",
     "original": [
       1920,
       1080
@@ -237,7 +226,6 @@
     ]
   },
   "service-arquitetura": {
-    "source": "artwork/especialidades/service-arquitetura.png",
     "kind": "render conceitual gerado para ilustrar especialidade",
     "variants": [
       "service-arquitetura-800.webp",
@@ -245,7 +233,6 @@
     ]
   },
   "service-adequacoes": {
-    "source": "artwork/especialidades/service-adequacoes.png",
     "kind": "render conceitual gerado para ilustrar especialidade",
     "variants": [
       "service-adequacoes-800.webp",
@@ -253,7 +240,6 @@
     ]
   },
   "service-bim": {
-    "source": "artwork/especialidades/service-bim.png",
     "kind": "render conceitual gerado para ilustrar especialidade",
     "variants": [
       "service-bim-800.webp",
@@ -261,7 +247,6 @@
     ]
   },
   "service-interiores": {
-    "source": "artwork/especialidades/service-interiores.png",
     "kind": "render conceitual gerado para ilustrar especialidade",
     "variants": [
       "service-interiores-800.webp",
@@ -269,7 +254,6 @@
     ]
   },
   "gustavo-atual": {
-    "source": "artwork/gustavo-stival-atual.png",
     "kind": "foto fornecida pelo usuario",
     "variants": [
       "gustavo-atual-600.webp",
