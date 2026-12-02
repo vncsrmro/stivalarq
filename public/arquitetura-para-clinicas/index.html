@@ -425,16 +425,16 @@
 
           <form class="contact-form" id="clinic-form">
             <div class="channel-switch" role="group" aria-label="Canal de contato">
-              <button type="button" data-channel="email" aria-pressed="true">E-mail</button>
-              <button type="button" data-channel="whatsapp" aria-pressed="false">WhatsApp</button>
+              <button type="button" data-channel="whatsapp" aria-pressed="true">WhatsApp</button>
+              <button type="button" data-channel="email" aria-pressed="false">E-mail</button>
             </div>
 
             <label for="c-name">Seu nome</label>
             <input id="c-name" name="name" placeholder="Como podemos chamar você?" required maxlength="100" autocomplete="name">
 
-            <div id="c-email-wrap">
+            <div id="c-email-wrap" hidden>
               <label for="c-email">Seu e-mail</label>
-              <input id="c-email" name="email" type="email" placeholder="voce@empresa.com.br" required maxlength="150" autocomplete="email">
+              <input id="c-email" name="email" type="email" placeholder="voce@empresa.com.br" maxlength="150" autocomplete="email">
               <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
             </div>
 
@@ -455,8 +455,8 @@
             <label for="c-details">Detalhes, área aproximada ou planta</label>
             <textarea id="c-details" name="details" rows="2" placeholder="Conte brevemente sobre o espaço, metragem e prazo pretendido…" maxlength="1200"></textarea>
 
-            <button class="submit-button" id="c-submit" type="submit">Enviar por e-mail <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
-            <p class="form-note" id="c-note">Enviamos sua mensagem diretamente para contato@stivalarquitetura.com.br.</p>
+            <button class="submit-button" id="c-submit" type="submit">Preparar conversa no WhatsApp <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+            <p class="form-note" id="c-note">Sua mensagem será montada automaticamente para o WhatsApp. Você revisa e envia.</p>
             <div class="contact-result" id="clinic-result" hidden role="status">
               <p id="clinic-result-text">Mensagem enviada com sucesso para nossa equipe. Em breve responderemos no seu e-mail.</p>
               <a id="clinic-wa-link" href="https://wa.me/5519992109655" target="_blank" rel="noreferrer" hidden>Abrir conversa no WhatsApp ↗</a>
@@ -511,6 +511,19 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
+      var track = function (name, props) {
+        try { if (window.himetrica && window.himetrica.track) window.himetrica.track(name, props); } catch (err) {}
+      };
+      document.querySelectorAll('header a, footer a').forEach(function (a) {
+        a.addEventListener('click', function () { track('nav_click', { target: a.getAttribute('href'), label: a.textContent.trim(), location: '/arquitetura-para-clinicas/' }); });
+      });
+      document.querySelectorAll('.text-link, .header-contact').forEach(function (a) {
+        a.addEventListener('click', function () { track('cta_click', { target: a.getAttribute('href'), label: a.textContent.trim(), location: '/arquitetura-para-clinicas/' }); });
+      });
+      document.querySelectorAll('.case-card a').forEach(function (a) {
+        a.addEventListener('click', function () { track('project_opened', { project_id: a.getAttribute('href'), location: '/arquitetura-para-clinicas/' }); });
+      });
+
       var form = document.getElementById('clinic-form');
       var result = document.getElementById('clinic-result');
       var resultText = document.getElementById('clinic-result-text');
@@ -519,12 +532,13 @@
       var emailInput = document.getElementById('c-email');
       var submitBtn = document.getElementById('c-submit');
       var note = document.getElementById('c-note');
-      var channel = 'email';
+      var channel = 'whatsapp';
       var channelButtons = form ? form.querySelectorAll('.channel-switch button') : [];
 
       channelButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          channel = btn.getAttribute('data-channel') || 'email';
+          channel = btn.getAttribute('data-channel') || 'whatsapp';
+          track('contact_channel_switch', { channel: channel, location: '/arquitetura-para-clinicas/' });
           channelButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
           var isEmail = channel === 'email';
           if (emailWrap) emailWrap.hidden = !isEmail;
@@ -576,6 +590,7 @@
                 if (resultText) resultText.textContent = 'Mensagem enviada com sucesso para nossa equipe. Em breve responderemos no seu e-mail.';
                 link.hidden = true;
                 result.hidden = false;
+                track('contact_email_sent', { city: city, activity: activity, stage: stage, location: '/arquitetura-para-clinicas/' });
                 form.reset();
               })
               .catch(function () {
@@ -598,6 +613,7 @@
           link.textContent = 'Abrir conversa no WhatsApp ↗';
           link.hidden = false;
           result.hidden = false;
+          track('whatsapp_conversation_started', { city: city, activity: activity, stage: stage, location: '/arquitetura-para-clinicas/' });
           window.open(url, '_blank', 'noopener,noreferrer');
         });
       }

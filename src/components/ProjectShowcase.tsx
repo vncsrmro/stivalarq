@@ -16,8 +16,8 @@ export function ProjectShowcase() {
   const move = (step: number) => setActive(index => (index + step + selection.length) % selection.length);
 
   return <section className="portfolio-showcase" id="projetos" aria-labelledby="portfolio-title">
-    <div className="portfolio-heading"><div><p className="eyebrow">PROJETOS SELECIONADOS</p><h2 id="portfolio-title">Espaços para cuidar.<br /><em>Histórias para conhecer.</em></h2></div><div><p>Explore os ambientes, as escolhas e os detalhes que dão forma a cada projeto.</p><a href="/projetos/" className="portfolio-index-link">Ver portfólio completo</a></div></div>
-    <div className="portfolio-toolbar"><span>ESTUDOS DE PROJETO · VISUALIZAÇÕES 3D</span><div className="portfolio-filters" role="group" aria-label="Filtrar projetos">{categories.map(([key, label]) => <button key={key} aria-pressed={filter === key} onClick={() => { setFilter(key); setActive(0); }}>{label}</button>)}</div></div>
+    <div className="portfolio-heading"><div><p className="eyebrow">PROJETOS SELECIONADOS</p><h2 id="portfolio-title">Espaços para cuidar.<br /><em>Histórias para conhecer.</em></h2></div><div><p>Explore os ambientes, as escolhas e os detalhes que dão forma a cada projeto.</p><a href="/projetos/" className="portfolio-index-link" onClick={() => trackEvent('cta_click', { location: 'home_portfolio', label: 'Ver portfólio completo' })}>Ver portfólio completo</a></div></div>
+    <div className="portfolio-toolbar"><span>ESTUDOS DE PROJETO · VISUALIZAÇÕES 3D</span><div className="portfolio-filters" role="group" aria-label="Filtrar projetos">{categories.map(([key, label]) => <button key={key} aria-pressed={filter === key} onClick={() => { setFilter(key); setActive(0); trackEvent('portfolio_filter', { filter: key, location: 'home_portfolio' }); }}>{label}</button>)}</div></div>
     <div
       className={`portfolio-stage${isDragging ? ' is-dragging' : ''}`}
       role="region"
@@ -92,6 +92,6 @@ export function ProjectShowcase() {
       })}
     </div>
     <div className="portfolio-controls"><button aria-label="Projeto anterior" onClick={() => move(-1)} disabled={selection.length < 2}>Anterior</button><span aria-live="polite" aria-atomic="true">{active + 1} / {selection.length}<span className="sr-only"> · {selection[active].displayTitle}</span></span><button aria-label="Próximo projeto" onClick={() => move(1)} disabled={selection.length < 2}>Próximo</button></div>
-    <div className="portfolio-foot"><span>Selecione um projeto para conhecer a história completa.</span><a href="/projetos/">Todos os projetos</a></div>
+    <div className="portfolio-foot"><span>Selecione um projeto para conhecer a história completa.</span><a href="/projetos/" onClick={() => trackEvent('cta_click', { location: 'home_portfolio_foot', label: 'Todos os projetos' })}>Todos os projetos</a></div>
   </section>;
 }
