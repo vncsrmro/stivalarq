@@ -3,7 +3,7 @@ import projectPages from '@/data/project-pages.json';
 import { trackEvent } from '@/lib/himetrica';
 import '@/styles/portfolio.css';
 
-const categories = [['all', 'Todos'], ['clinicas', 'Clínicas'], ['laboratorio', 'Laboratórios'], ['hospital', 'Hospitalar']] as const;
+const categories = [['all', 'Todos'], ['clinicas', 'Clínicas'], ['laboratorio', 'Laboratórios'], ['coleta', 'Postos de coleta'], ['hospital', 'Hospitalar']] as const;
 
 export function ProjectShowcase() {
   const [filter, setFilter] = useState('all');
@@ -12,7 +12,7 @@ export function ProjectShowcase() {
   const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const lastWheel = useRef(0);
-  const selection = projectPages.filter(p => filter === 'all' || p.group === filter);
+  const selection = projectPages.filter(p => filter === 'all' || p.group === filter || (filter === 'coleta' && p.collection));
   const move = (step: number) => setActive(index => (index + step + selection.length) % selection.length);
 
   return <section className="portfolio-showcase" id="projetos" aria-labelledby="portfolio-title">
@@ -87,7 +87,7 @@ export function ProjectShowcase() {
           }}
         >
           <div className="portfolio-art"><img src={`/media/${project.cover}-1600.webp`} srcSet={`/media/${project.cover}-800.webp 800w, /media/${project.cover}-1600.webp 1600w`} sizes="(max-width: 760px) 82vw, 64vw" alt={project.coverAlt} draggable={false} loading="lazy" decoding="async" width="1600" height="1000" /><span className="portfolio-view">Conhecer projeto</span></div>
-          <div className="portfolio-caption"><div><h3>{project.displayTitle}</h3><p>{project.category}</p></div><span>{project.plan ? 'Interiores e planta humanizada' : 'Ambientes e detalhes'}</span></div>
+          <div className="portfolio-caption"><div><h3>{project.displayTitle}</h3><p>{project.category}</p><p className="portfolio-context">{project.context}</p></div><span>{project.plan ? 'Interiores e planta humanizada' : 'Ambientes e detalhes'}</span></div>
         </a>;
       })}
     </div>

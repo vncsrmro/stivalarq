@@ -5,7 +5,8 @@ import { trackEvent } from '@/lib/himetrica';
 const choices = [
   'Hospital ou unidade de saúde',
   'Clínica ou consultório',
-  'Laboratório ou diagnóstico',
+  'Laboratório ou posto de coleta',
+  'Assessoria para LTA',
   'Consultoria ou adequação',
   'Outro projeto',
 ];

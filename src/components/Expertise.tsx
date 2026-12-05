@@ -168,7 +168,7 @@ const Expertise = () => {
               <span className="bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
                 Especialista em Arquitetura para a Saúde
               </span>
-              <span className="text-foreground"> com mais de 11 anos de experiência</span>
+              <span className="text-foreground"> · mais de 12 anos de atuação em arquitetura e urbanismo</span>
             </h2>
 
             <div className="space-y-4 text-muted-foreground text-base md:text-lg">

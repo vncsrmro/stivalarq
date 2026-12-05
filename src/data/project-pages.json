@@ -85,7 +85,12 @@
     "plan": "laboratorio-planta-humanizada",
     "displayTitle": "Laboratório de análises clínicas",
     "group": "laboratorio",
-    "coverAlt": "Vista elevada das áreas de espera e circulação central do laboratório com iluminação natural"
+    "coverAlt": "Vista elevada das áreas de espera e circulação central do laboratório com iluminação natural",
+    "typology": "Laboratório e posto de coleta",
+    "context": "A proposta reúne diferentes tempos de permanência: espera, coleta individual e atendimentos que precisam de mais espaço e privacidade.",
+    "scope": "Estudo arquitetônico e de interiores das áreas de espera, coleta e apoio, apresentado em perspectivas e planta humanizada.",
+    "solutions": "Esperas distribuídas, boxes individuais, sala com maca e ambientes infantis conectados pela circulação central.",
+    "collection": true
   },
   {
     "slug": "projeto-posto-enfermagem-americana",
@@ -126,7 +131,12 @@
     ],
     "displayTitle": "Postos de enfermagem",
     "group": "hospital",
-    "coverAlt": "Posto de enfermagem com bancada clara e painéis de madeira"
+    "coverAlt": "Posto de enfermagem com bancada clara e painéis de madeira",
+    "typology": "Hospital · posto de enfermagem",
+    "context": "O posto precisa se relacionar com a circulação hospitalar e concentrar os espaços de trabalho e apoio da equipe.",
+    "scope": "Estudo arquitetônico do posto de enfermagem, com desenho das bancadas e organização dos espaços de trabalho.",
+    "solutions": "Balcão no encontro das circulações, bancadas internas e fechamentos envidraçados que mantêm a relação visual com o entorno.",
+    "collection": false
   },
   {
     "slug": "projeto-uti-isolamento-americana",
@@ -163,7 +173,12 @@
     ],
     "displayTitle": "UTI e isolamento",
     "group": "hospital",
-    "coverAlt": "Área de observação dos leitos com divisórias de vidro"
+    "coverAlt": "Área de observação dos leitos com divisórias de vidro",
+    "typology": "Hospital · UTI e isolamento",
+    "context": "O estudo aborda a relação entre leitos, observação e apoio em ambientes de cuidado hospitalar.",
+    "scope": "Estudo da organização dos leitos e áreas de apoio, com visualizações dos fechamentos e mobiliário.",
+    "solutions": "Divisórias envidraçadas, proximidade das áreas de trabalho e disposição do mobiliário ao redor dos leitos.",
+    "collection": false
   },
   {
     "slug": "projeto-clinica-consultorios-interiores",
@@ -208,7 +223,12 @@
     ],
     "displayTitle": "Clínica e consultórios",
     "group": "clinicas",
-    "coverAlt": "Recepção acolhedora e bem iluminada de clínica de saúde com marcenaria em madeira, pedra clara e vegetação"
+    "coverAlt": "Recepção acolhedora e bem iluminada de clínica de saúde com marcenaria em madeira, pedra clara e vegetação",
+    "typology": "Clínica e consultórios",
+    "context": "O conjunto explora a transição entre recepção, espera e atendimento reservado em uma clínica.",
+    "scope": "Estudos de interiores e organização espacial apresentados nas visualizações da recepção, circulação e consultório.",
+    "solutions": "Marcenaria de apoio, iluminação indireta, bancada com lavatório e relação entre espera e ambientes de atendimento.",
+    "collection": false
   },
   {
     "slug": "projeto-espaco-infantil-acolhimento-saude",
@@ -253,12 +273,17 @@
     ],
     "displayTitle": "Espaço infantil e acolhimento",
     "group": "clinicas",
-    "coverAlt": "Espera infantil do laboratório com painel de montanhas, vegetação e mobiliário baixo"
+    "coverAlt": "Espera infantil do laboratório com painel de montanhas, vegetação e mobiliário baixo",
+    "typology": "Ambientes de acolhimento em saúde",
+    "context": "Crianças e famílias têm diferentes necessidades de espera e de privacidade durante o atendimento.",
+    "scope": "Estudo dos ambientes de espera infantil, coleta individual e apoio para mãe e bebê.",
+    "solutions": "Mobiliário baixo, ilustrações, salas reservadas e espaços de apoio em diferentes escalas de uso.",
+    "collection": false
   },
   {
     "slug": "projeto-boxes-coleta-salas-atendimento",
-    "title": "Boxes de coleta e salas clínicas",
-    "category": "Laboratórios e diagnóstico",
+    "title": "Projeto de postos de coleta e salas de atendimento",
+    "category": "Postos de coleta e diagnóstico",
     "intro": "Organização modular de boxes de coleta, salas de curva glicêmica e atendimento com maca, unindo privacidade, fluxo ágil e ergonomia.",
     "cover": "laboratorio-boxes-coleta",
     "description": "Estudo de boxes de coleta com divisórias em vidro, sala de curva glicêmica, coleta com maca e sanitário acessível.",
@@ -300,8 +325,13 @@
         ]
       }
     ],
-    "displayTitle": "Boxes de coleta e salas clínicas",
+    "displayTitle": "Postos de coleta e salas de atendimento",
     "group": "laboratorio",
-    "coverAlt": "Conjunto de boxes de coleta com divisórias de vidro e iluminação natural"
+    "coverAlt": "Conjunto de boxes de coleta com divisórias de vidro e iluminação natural",
+    "typology": "Postos de coleta · salas de atendimento",
+    "context": "A coleta pode exigir poltrona, maca ou permanência mais longa; o estudo organiza essas situações em ambientes próprios.",
+    "scope": "Estudo de boxes individuais, sala de curva glicêmica, coleta com maca e ambientes de apoio.",
+    "solutions": "Divisórias entre boxes, bancadas próximas ao atendimento e salas com mobiliário adequado às diferentes formas de coleta.",
+    "collection": true
   }
 ]

@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "americana",
+    "name": "Americana",
+    "headline": "Um projeto preparado para a análise sanitária.",
+    "intro": "Assessoria para LTA em Americana com Gustavo Stival. Projeto arquitetônico, revisão de fluxos e documentação para hospitais, clínicas, laboratórios e postos de coleta, com a experiência de um projeto hospitalar de mais de 7.400 m² aprovado no município.",
+    "cover": "enfermagem",
+    "localTitle": "Em Americana, comece pela atividade e pelo imóvel",
+    "localText": "A sede da Stival fica em Americana. Para uma implantação ou reforma, a primeira conversa reúne o uso pretendido, a situação do imóvel e as atividades que serão desenvolvidas. A análise sanitária do projeto deve ser coordenada com as outras frentes de regularização, sem confundir LTA com autorização de funcionamento.",
+    "localPoints": [
+      ["Licenciamento e projeto são etapas diferentes", "O Decreto municipal 13.693/2025 trata da integração ao FACILITA SP — VRE/REDESIM e distingue as competências dos órgãos participantes. O enquadramento sanitário precisa ser verificado para a atividade concreta."],
+      ["Reforma e adaptação de hospital", "No Hospital Unimed Americana, o projeto de reforma e adaptação teve LTA deferido em novembro de 2026 para 7.406,24 m², com Gustavo Stival como responsável técnico pelo projeto. Esse é o case local apresentado nesta página."],
+      ["O que levantar antes de começar", "Traga a planta disponível, o uso atual, as atividades previstas e eventuais exigências recebidas. Com essas informações, organizamos o diagnóstico do espaço e a proposta de trabalho para o seu estabelecimento."]
+    ],
+    "question": "O case do Hospital Unimed Americana garante a aprovação de outro projeto?",
+    "answer": "Não. Ele demonstra a experiência de Gustavo Stival em um projeto hospitalar no município. Cada estabelecimento tem atividades, condições físicas e documentação próprias; a decisão sobre o LTA cabe à Vigilância Sanitária.",
+    "source": "https://www.americana.sp.gov.br/legislacao/decreto_13693_2025.html",
+    "sourceLabel": "Prefeitura de Americana — integração ao licenciamento municipal"
+  },
+  {
+    "slug": "campinas",
+    "name": "Campinas",
+    "headline": "Plantas, memoriais e operação falando a mesma língua.",
+    "intro": "Projeto e assessoria para LTA em Campinas, com foco na coerência entre o espaço físico, as atividades da unidade e os documentos apresentados à Vigilância Sanitária. A Stival apoia clínicas, hospitais, laboratórios e postos de coleta desde a leitura inicial do imóvel.",
+    "cover": "laboratorio-circulacao",
+    "localTitle": "Campinas: preparar o conjunto documental para o SEI",
+    "localText": "A página municipal do serviço orienta o peticionamento por usuário externo do SEI e apresenta uma relação de atividades sujeitas a LTA. Antes de montar o processo, é importante conferir o enquadramento do estabelecimento e quem poderá representá-lo na solicitação.",
+    "localPoints": [
+      ["Dois memoriais, uma operação", "Campinas relaciona o memorial do projeto arquitetônico e o memorial de fluxos e atividades entre os documentos essenciais, com assinatura do responsável técnico e do responsável legal. Os documentos devem descrever o mesmo funcionamento representado nas plantas."],
+      ["A rotina orienta o desenho", "Para elaborar a proposta, a Stival precisa entender o atendimento: quais procedimentos ocorrerão, quantas pessoas utilizarão os ambientes e como pacientes, equipes e materiais circularão. Essa leitura ajuda a localizar incompatibilidades antes do protocolo."],
+      ["Uma revisão além da planta", "Nossa assessoria pode incluir revisão das peças gráficas e memoriais, organização de pendências e apoio às respostas técnicas, conforme contratação. As visitas ao imóvel e o acompanhamento documental são combinados a partir da necessidade do projeto em Campinas."]
+    ],
+    "question": "Como começar a solicitação de LTA em Campinas?",
+    "answer": "Consulte o enquadramento da atividade e a lista documental na página oficial do município. O portal orienta cadastro como usuário externo do SEI para peticionar. Na contratação, definimos os documentos e o apoio técnico que ficarão sob responsabilidade da Stival.",
+    "source": "https://portal-adm.campinas.sp.gov.br/servico/vig-sanitaria-laudo-tecnico-de-avaliacao",
+    "sourceLabel": "Prefeitura de Campinas — serviço de Laudo Técnico de Avaliação"
+  },
+  {
+    "slug": "sao-paulo",
+    "name": "São Paulo",
+    "headline": "O enquadramento certo antes de desenvolver o projeto.",
+    "intro": "Assessoria para LTA na cidade de São Paulo: leitura do imóvel, estudo dos fluxos e preparação do projeto para análise sanitária. A Stival considera o enquadramento da atividade e os instrumentos municipais aplicáveis antes de definir a documentação e o escopo.",
+    "cover": "service-adequacoes",
+    "localTitle": "Na capital, verifique também os instrumentos municipais",
+    "localText": "A Portaria SMS/COVISA 368/2023 trata da avaliação físico-funcional e do LTA na cidade de São Paulo. O texto também institui a Declaração de Conformidade Físico Funcional (DCFF) e o Memorial Descritivo Simplificado (MDS). A existência desses instrumentos não significa que sejam intercambiáveis para qualquer estabelecimento.",
+    "localPoints": [
+      ["Definir o procedimento aplicável", "O ponto de partida é identificar as atividades, a situação da edificação e a intervenção pretendida. A documentação deve acompanhar o enquadramento municipal, em vez de reproduzir automaticamente um processo preparado para outra cidade."],
+      ["Reformar exige entender o que já existe", "Para uma clínica em imóvel existente, plantas e fotos ajudam a mapear circulação, acessos, áreas de apoio e limitações físicas. A proposta de arquitetura parte desse diagnóstico e das necessidades da equipe que utilizará o espaço."],
+      ["Escopo técnico claro", "Com sede em Americana e atendimento a projetos na capital, a Stival combina análise documental, reuniões e levantamentos conforme o caso. A proposta identifica quais peças serão produzidas e como será o apoio às exigências da autoridade sanitária."]
+    ],
+    "question": "LTA, DCFF e MDS são a mesma coisa em São Paulo?",
+    "answer": "Não. A regulamentação municipal prevê instrumentos distintos. É necessário verificar qual procedimento corresponde à atividade e à situação do estabelecimento antes de preparar ou apresentar os documentos.",
+    "source": "https://legislacao.prefeitura.sp.gov.br/portaria-secretaria-municipal-da-saude-sms-covisa-368-de-20-de-junho-de-2023/consolidado",
+    "sourceLabel": "Prefeitura de São Paulo — Portaria SMS/COVISA 368/2023, texto consolidado"
+  },
+  {
+    "slug": "jundiai",
+    "name": "Jundiaí",
+    "headline": "Planejar o projeto e suas dependências desde o início.",
+    "intro": "Assessoria para LTA em Jundiaí com planejamento de ambientes de saúde, revisão do projeto e organização das informações para a análise físico-funcional. O trabalho considera tanto as necessidades da operação quanto os documentos que acompanham o processo municipal.",
+    "cover": "laboratorio-boxes-coleta",
+    "localTitle": "Jundiaí: SAEPRO e documentos condicionantes",
+    "localText": "A Vigilância Sanitária de Jundiaí orienta o protocolo de LTA pelo SAEPRO, sistema eletrônico municipal de aprovação de projetos. A página oficial reúne os documentos necessários e roteiros por atividade, incluindo laboratórios, odontologia e serviços com procedimentos específicos.",
+    "localPoints": [
+      ["Antecipar dependências", "A orientação municipal destaca documentos condicionantes ligados a outros órgãos, como uso do solo, projeto simplificado e documentação da CETESB. Conferir a aplicabilidade desses itens no início ajuda a organizar a sequência do trabalho."],
+      ["Escolher o roteiro pela atividade", "O funcionamento de um posto de coleta difere do de uma clínica com procedimentos. A Stival começa pela descrição do atendimento e dos ambientes necessários, usando essa informação para estruturar a revisão do projeto e dos memoriais."],
+      ["Organizar responsabilidades", "Para um imóvel em Jundiaí, apresente os documentos já disponíveis e as pendências conhecidas. Nossa proposta separa o desenvolvimento arquitetônico do apoio documental e identifica as informações que dependem do responsável pelo estabelecimento."]
+    ],
+    "question": "O LTA de Jundiaí é solicitado pelo mesmo sistema de Campinas?",
+    "answer": "Não. A página oficial de Jundiaí indica o SAEPRO para protocolar o LTA. É importante seguir o canal e o roteiro do município do imóvel, conferindo a lista atualizada antes de apresentar o processo.",
+    "source": "https://visa.jundiai.sp.gov.br/laudo-tecnico-de-avaliacao-lta/",
+    "sourceLabel": "Vigilância Sanitária de Jundiaí — LTA, documentos e roteiros"
+  },
+  {
+    "slug": "sorocaba",
+    "name": "Sorocaba",
+    "headline": "Um processo digital começa com um projeto bem organizado.",
+    "intro": "Projeto arquitetônico e assessoria para LTA em Sorocaba para estabelecimentos de saúde. A Stival organiza a leitura do imóvel, os fluxos e a documentação técnica, com escopo definido para implantação, reforma ou adaptação.",
+    "cover": "laboratorio-sala-atendimento",
+    "localTitle": "Sorocaba: LTA pelo SEI! Cidades",
+    "localText": "A Carta de Serviços da Vigilância Sanitária de Sorocaba informa que o protocolo de LTA é realizado somente pelo SEI! Cidades. Essa orientação é específica: a possibilidade de atendimento físico agendado para outros serviços sanitários não se aplica ao LTA.",
+    "localPoints": [
+      ["Conferir o canal antes de reunir o processo", "A Carta de Serviços apresenta instruções para o protocolo digital e acesso ao manual do usuário externo. Consulte a relação oficial de documentos para LTA e o procedimento vigente antes de enviar os arquivos."],
+      ["Projeto e anexos consistentes", "Uma planta revisada deve estar acompanhada de informações coerentes sobre o uso dos ambientes. Para preparar o trabalho, pedimos a descrição das atividades, plantas existentes, fotos e exigências recebidas, se houver."],
+      ["Atendimento ao imóvel em Sorocaba", "O levantamento necessário, as reuniões e o apoio durante a análise são definidos na proposta. A Stival atua a partir de Americana, sem pressupor uma sede em Sorocaba ou atribuir ao município os resultados de projetos realizados em outras cidades."]
+    ],
+    "question": "Posso entregar o processo de LTA presencialmente em Sorocaba?",
+    "answer": "A Carta de Serviços municipal consultada orienta que o LTA seja protocolado apenas pelo SEI! Cidades. Confira as instruções atualizadas e a lista documental oficial antes de protocolar; outros serviços da Vigilância podem ter canais diferentes.",
+    "source": "https://estante-ses.sorocaba.sp.gov.br/books/vigilancia-sanitaria/page/carta-de-servicos",
+    "sourceLabel": "Secretaria da Saúde de Sorocaba — Carta de Serviços da Vigilância Sanitária"
+  }
+]

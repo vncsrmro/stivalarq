@@ -9,7 +9,7 @@
     "build:dev": "npm run build:projects && vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "build:projects": "node scripts/build-project-pages.mjs"
+    "build:projects": "node scripts/build-lta-pages.mjs && node scripts/build-project-pages.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

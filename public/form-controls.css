@@ -1,0 +1,2 @@
+/* Internal controls must never acquire the visible input styles. */
+.contact-form [hidden],.contact-form input[type="hidden"]{display:none!important}

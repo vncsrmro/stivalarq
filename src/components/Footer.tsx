@@ -14,7 +14,7 @@ const Footer = () => {
           <div className="space-y-4">
             <img src={logoImage} alt="Stival Arquitetura" className="h-12 md:h-16 brightness-0 invert" />
             <p className="text-neutral-400 text-sm leading-relaxed">
-              Arquitetura especializada em saúde com mais de 15 anos de experiência. Transformando espaços e elevando
+              Gustavo Stival: mais de 12 anos de atuação em arquitetura e urbanismo. Transformando espaços e elevando
               cuidados.
             </p>
           </div>

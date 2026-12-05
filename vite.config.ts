@@ -10,7 +10,7 @@ const staticPageIndexes = () => ({
   configureServer(server: { middlewares: { use: (handler: (req: { url?: string }, res: unknown, next: () => void) => void) => void } }) {
     server.middlewares.use((req, _res, next) => {
       const [pathname, query] = (req.url ?? "").split("?");
-      if (/^\/(projetos(?:\/[a-z0-9-]+)?|arquitetura-para-clinicas)\/$/.test(pathname)
+      if (/^\/(projetos(?:\/[a-z0-9-]+)?|arquitetura-para-clinicas|lta-vigilancia-sanitaria-em-[a-z-]+)\/$/.test(pathname)
         && existsSync(path.join(__dirname, "public", pathname, "index.html"))) {
         req.url = `${pathname}index.html${query ? `?${query}` : ""}`;
       }

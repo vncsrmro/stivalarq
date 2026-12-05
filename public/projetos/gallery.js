@@ -25,7 +25,7 @@ for (const filter of filters) {
   filter.addEventListener('click', () => {
     const group = filter.dataset.filter;
     for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
-    for (const card of cards) card.hidden = group !== 'all' && card.dataset.projectGroup !== group;
+    for (const card of cards) card.hidden = group !== 'all' && card.dataset.projectGroup !== group && !(group === 'coleta' && card.dataset.collection === 'true');
     const count = cards.filter(card => !card.hidden).length;
     document.getElementById('project-count').textContent = `${count} ${count === 1 ? 'projeto selecionado' : 'projetos selecionados'}`;
     track('portfolio_filter', { filter: group, count, location: 'portfolio_page' });
