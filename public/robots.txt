@@ -43,6 +43,12 @@ User-agent: SkypeUriPreview
 Allow: /
 
 # AI Crawlers & LLM Indexers
+User-agent: OAI-AdsBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
